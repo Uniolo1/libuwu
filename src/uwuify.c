@@ -47,6 +47,12 @@ uint8_t uwu_init(uwu_instance *instance)
 		instance->internal = malloc(sizeof(*instance->internal));
 	}
 
+	if (instance->internal == NULL)
+	{
+		instance->errwu = "failed to allocate memory for instance";
+		return 1;
+	}
+
 	instance->internal->rng_function = uwu_rng_next;
 	instance->internal->replacement_dictionary =
 	    uwu_dict_create(uwu_number_of_default_replacements + 1);
