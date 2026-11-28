@@ -51,7 +51,7 @@ uint8_t uwu_replacement_load_defaults(uwu_instance *instance)
 	}
 
 	if (ret != 0)
-		instance->errwu = "failed to allocate memory for one ore more new item's";
+		instance->errwu = "failed to allocate memory for one or more new item's";
 
 	return ret;
 }
