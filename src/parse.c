@@ -54,7 +54,7 @@ static char uwuify_char(char input)
 // default instance->internal->rng_function
 // DO NOT CALL DIRECTLY, call instance->internal->rng_function instead!
 // xorshift64* Marsaglia/Vigna-style variant
-uint64_t uwu_rng_next(uint64_t *state)
+uint64_t uwu_rng_next(uint64_t* state)
 {
 	uint64_t x = *state;
 
@@ -78,7 +78,7 @@ static inline bool is_first_character_multibyte(unsigned char first_character)
 	return (first_character & 0x80) != 0;
 }
 
-static inline bool do_stutter(uwu_instance *instance, char *string)
+static inline bool do_stutter(uwu_instance* instance, char* string)
 {
 	unsigned char first_character = (unsigned char)string[0];
 
@@ -102,20 +102,20 @@ static inline bool do_stutter(uwu_instance *instance, char *string)
 	}
 }
 
-static inline char *match_and_replace_string(uwu_instance *instance, const char *input)
+static inline char* match_and_replace_string(uwu_instance* instance, const char* input)
 {
-	char *ret = uwu_dict_get(instance->internal->replacement_dictionary, input);
+	char* ret = uwu_dict_get(instance->internal->replacement_dictionary, input);
 	uwu_transfer_case(input, &ret);
 	return ret;
 }
 
 // AI used heavily here (see comment for char *uwu_uwuify(uwu_instance *instance, char *input))
-static bool ensure_output_capacity(char **output, size_t *capacity, size_t length,
+static bool ensure_output_capacity(char** output, size_t* capacity, size_t length,
                                    size_t additional)
 {
 	size_t required;
 	size_t new_capacity;
-	char *tmp;
+	char* tmp;
 
 	if (additional > SIZE_MAX - length - 1)
 		return false;
@@ -153,14 +153,14 @@ static bool ensure_output_capacity(char **output, size_t *capacity, size_t lengt
 
 // NOTE: function prototype in "uwuify.h"
 // WARNING: AI used heavily here (primarily in the string resizing logic)
-char *uwu_uwuify_mutonly(uwu_instance *instance, char *input)
+char* uwu_uwuify_mutonly(uwu_instance* instance, char* input)
 {
 	// create output string
 	size_t output_len = 0;
 	size_t output_cap = strlen(input) + 1;
-	char *output = malloc(output_cap);
+	char* output = malloc(output_cap);
 
-	char **ret = &output; // return
+	char** ret = &output; // return
 
 	if (output == NULL)
 	{
@@ -171,7 +171,7 @@ char *uwu_uwuify_mutonly(uwu_instance *instance, char *input)
 	output[0] = '\0';
 
 	bool add_space = false;
-	char *word = strtok(input, " ");
+	char* word = strtok(input, " ");
 
 	while (word != NULL)
 	{
@@ -192,7 +192,7 @@ char *uwu_uwuify_mutonly(uwu_instance *instance, char *input)
 			add_space = true;
 		}
 
-		char *match = match_and_replace_string(instance, word);
+		char* match = match_and_replace_string(instance, word);
 		bool stutter = do_stutter(instance, word);
 
 		if (match == NULL)
@@ -291,9 +291,9 @@ exit_uwuify:
 	return *ret;
 }
 
-char *uwu_uwuify(uwu_instance *instance, const char *input)
+char* uwu_uwuify(uwu_instance* instance, const char* input)
 {
-	char *input_dupe = uwu_strdup(input); // To fix a bug involving immutable input we
+	char* input_dupe = uwu_strdup(input); // To fix a bug involving immutable input we
 	                                      // create and use an output
 
 	if (input_dupe == NULL)
@@ -301,7 +301,7 @@ char *uwu_uwuify(uwu_instance *instance, const char *input)
 		return NULL;
 	}
 
-	char *ret = uwu_uwuify_mutonly(instance, input_dupe);
+	char* ret = uwu_uwuify_mutonly(instance, input_dupe);
 	free(input_dupe);
 	return ret;
 }

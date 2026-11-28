@@ -26,8 +26,8 @@
 
 #include <stdbool.h>
 
-void uwu_transfer_case(const char *reference, char **string);
-void uwu_make_lowercase(char **string);
-bool uwu_is_same_string_nocase(const char *a, const char *b);
+void uwu_transfer_case(const char* reference, char** string);
+void uwu_make_lowercase(char** string);
+bool uwu_is_same_string_nocase(const char* a, const char* b);
 
 #endif

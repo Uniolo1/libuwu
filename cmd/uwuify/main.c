@@ -76,12 +76,12 @@ static int input_index = DEFAULT_INPUT_INDEX;
 uwu_instance instance = {0};
 
 // *minor* AI usage here (bug-fixing)
-static inline char *write_entire_stdin_to_string(void)
+static inline char* write_entire_stdin_to_string(void)
 {
 	size_t capacity = 1024;
 	size_t length = 0;
 
-	char *output = malloc(capacity);
+	char* output = malloc(capacity);
 	if (output == NULL)
 		return NULL;
 
@@ -93,7 +93,7 @@ static inline char *write_entire_stdin_to_string(void)
 		{
 			capacity *= 2;
 
-			char *tmp = realloc(output, capacity);
+			char* tmp = realloc(output, capacity);
 			if (tmp == NULL)
 			{
 				free(output);
@@ -110,7 +110,7 @@ static inline char *write_entire_stdin_to_string(void)
 	return output;
 }
 
-static inline void generate_seed(uint64_t *seed_output)
+static inline void generate_seed(uint64_t* seed_output)
 {
 	// seed 'instance.rng' - used for stuttering
 
@@ -120,7 +120,7 @@ static inline void generate_seed(uint64_t *seed_output)
 	*seed_output = (uint64_t)time(NULL) ^ (uint64_t)(uintptr_t)seed_output ^ pid;
 }
 
-static inline char *get_argument(char *restrict arg, const char *restrict name)
+static inline char* get_argument(char* restrict arg, const char* restrict name)
 {
 	size_t len = strlen(name);
 
@@ -130,7 +130,7 @@ static inline char *get_argument(char *restrict arg, const char *restrict name)
 	return NULL;
 }
 
-static void print_help(const char *program_name)
+static void print_help(const char* program_name)
 {
 	printf("%s\n", uwu_INFO);
 
@@ -144,16 +144,16 @@ static void print_help(const char *program_name)
 	printf("  --stdin                   Read from stdin instead of arguments\n");
 }
 
-static inline void parse_arguments(char *argv[], uwu_instance *instance)
+static inline void parse_arguments(char* argv[], uwu_instance* instance)
 {
 	for (int i = 1; argv[i] != NULL; i++)
 	{
-		char *flag = NULL;
+		char* flag = NULL;
 
 		flag = get_argument(argv[i], "--stutter-chance=");
 		if (flag != NULL)
 		{
-			char *end;
+			char* end;
 			errno = 0;
 
 			instance->stutter_chance = (uint8_t)strtoul(flag, &end, 10);
@@ -169,7 +169,7 @@ static inline void parse_arguments(char *argv[], uwu_instance *instance)
 		flag = get_argument(argv[i], "--rng-seed=");
 		if (flag != NULL)
 		{
-			char *end;
+			char* end;
 			errno = 0;
 
 			instance->rng = (uint64_t)strtoul(flag, &end, 10);
@@ -232,7 +232,7 @@ static inline void parse_arguments(char *argv[], uwu_instance *instance)
 	}
 }
 
-int main(int _, char *argv[])
+int main(int _, char* argv[])
 {
 	int ret = 0;
 
@@ -263,7 +263,7 @@ int main(int _, char *argv[])
 	if (print_seed)
 		printf("seed: %lu\n", instance.rng);
 
-	char *out = NULL;
+	char* out = NULL;
 
 	if (read_stdin && do_interactive)
 	{
@@ -278,7 +278,7 @@ int main(int _, char *argv[])
 	{
 		if (read_stdin)
 		{
-			char *input = write_entire_stdin_to_string();
+			char* input = write_entire_stdin_to_string();
 			out = uwu_uwuify_mutonly(&instance, input);
 			free(input);
 		}

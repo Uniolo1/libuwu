@@ -31,12 +31,12 @@
 #include "h/dictionary.h"
 #include "h/parse.h"
 
-const char *uwu_INFO = "libuwu v2.2.1 <https://github.com/uniolo1/libuwu>";
+const char* uwu_INFO = "libuwu v2.2.1 <https://github.com/uniolo1/libuwu>";
 const uint16_t uwu_VERSION[3] = {2, 2, 1};
 // 'uwu_number_of_default_replacements' defined in defaults.c
 #define DEFAULT_STUTTER_CHANCE 6 // 1 in 6
 
-uint8_t uwu_init(uwu_instance *instance)
+uint8_t uwu_init(uwu_instance* instance)
 {
 	if (instance->internal == NULL)
 		instance->internal = malloc(sizeof(*instance->internal));
@@ -71,7 +71,7 @@ uint8_t uwu_init(uwu_instance *instance)
 }
 
 // WARNING: any instance that is closed must be re-initalized!
-void uwu_close(uwu_instance *instance)
+void uwu_close(uwu_instance* instance)
 {
 	if (instance->internal == NULL)
 		return;
@@ -87,7 +87,7 @@ void uwu_close(uwu_instance *instance)
  * has been moved to parse.c
  */
 
-void uwu_fperrwu(FILE *stream, uwu_instance *instance, char *message)
+void uwu_fperrwu(FILE* stream, uwu_instance* instance, char* message)
 {
 	// basically just perror but libuwu, ensures errwu is not NULL.
 	fprintf(stream, "%s:", message);
@@ -96,24 +96,24 @@ void uwu_fperrwu(FILE *stream, uwu_instance *instance, char *message)
 	fprintf(stream, "\n");
 }
 
-void uwu_perrwu(uwu_instance *instance, char *message)
+void uwu_perrwu(uwu_instance* instance, char* message)
 {
 	uwu_fperrwu(stderr, instance, message);
 }
 
 // NOTICE: next breaking release should change this to be outside the 'internal' struct,
 // and make this so that it is set outside of this function by the calling code.
-void uwu_rng_change(uwu_instance *instance, uint64_t (*func)(uint64_t *))
+void uwu_rng_change(uwu_instance* instance, uint64_t (*func)(uint64_t*))
 {
 	instance->internal->rng_function = func;
 }
 
-char *uwu_replacement_get_value(uwu_instance *instance, const char *key)
+char* uwu_replacement_get_value(uwu_instance* instance, const char* key)
 {
 	return uwu_dict_get(instance->internal->replacement_dictionary, key);
 }
 
-uint8_t uwu_replacement_update(uwu_instance *instance, const char *key, const char *value)
+uint8_t uwu_replacement_update(uwu_instance* instance, const char* key, const char* value)
 {
 	uint8_t ret = uwu_dict_set(instance->internal->replacement_dictionary, key, value);
 
@@ -123,18 +123,18 @@ uint8_t uwu_replacement_update(uwu_instance *instance, const char *key, const ch
 	return ret;
 }
 
-uint8_t uwu_replacement_remove(uwu_instance *instance, const char *key)
+uint8_t uwu_replacement_remove(uwu_instance* instance, const char* key)
 {
 	uwu_dict_remove(instance->internal->replacement_dictionary, key);
 	return 0;
 }
 
-long uwu_replacement_get_items(uwu_instance *instance, char ***output)
+long uwu_replacement_get_items(uwu_instance* instance, char*** output)
 {
 	return uwu_dict_get_items(instance->internal->replacement_dictionary, output);
 }
 
-void uwu_free_result_of_replacement_get_items(char ***input)
+void uwu_free_result_of_replacement_get_items(char*** input)
 {
 	if (input == NULL || *input == NULL)
 		return;

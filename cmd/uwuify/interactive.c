@@ -27,7 +27,7 @@
 
 #include "interactive.h"
 
-static size_t sof_getline(char **lineptr, size_t *n, FILE *stream);
+static size_t sof_getline(char** lineptr, size_t* n, FILE* stream);
 
 void handle_keyboard_exit(int sig)
 {
@@ -40,7 +40,7 @@ void handle_keyboard_exit(int sig)
 
 int interactive_mode(void)
 {
-	char *line = NULL;
+	char* line = NULL;
 	size_t size = 0;
 	int ret = 0;
 
@@ -59,7 +59,7 @@ int interactive_mode(void)
 		if (line[0] == '\n' || line[0] == '\0')
 			break;
 
-		char *uwuified = uwu_uwuify_mutonly(&instance, line);
+		char* uwuified = uwu_uwuify_mutonly(&instance, line);
 		if (uwuified == NULL)
 		{
 			ret = 2;
@@ -75,10 +75,10 @@ int interactive_mode(void)
 // Found on stackoverflow (modifed it). This function was already in the public
 // domain, thought it did not have any comments and I changed some of the
 // formatting. Thanks Will Hartung!
-static size_t sof_getline(char **lineptr, size_t *n, FILE *stream)
+static size_t sof_getline(char** lineptr, size_t* n, FILE* stream)
 {
-	char *bufptr = NULL;
-	char *p = bufptr;
+	char* bufptr = NULL;
+	char* p = bufptr;
 	size_t size;
 	int c;
 

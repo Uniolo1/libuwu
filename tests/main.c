@@ -36,7 +36,7 @@ uwu_instance instance_uwu = {0};
 int uwuify_Error(void)
 {
 	instance_uwu.stutter_chance = 0;
-	char *out = uwu_uwuify(&instance_uwu, "Error");
+	char* out = uwu_uwuify(&instance_uwu, "Error");
 
 	if (out != NULL)
 		printf("\"%s\" == \"Errwu\"\n", out);
@@ -49,7 +49,7 @@ int uwuify_Error(void)
 int no_multibyte_stutter(void)
 {
 	instance_uwu.stutter_chance = 1;
-	char *out = uwu_uwuify(&instance_uwu, "π");
+	char* out = uwu_uwuify(&instance_uwu, "π");
 
 	if (out != NULL)
 		printf("\"%s\" == \"π\"\n", out);
@@ -83,13 +83,13 @@ int large_test_9064(void)
 {
 	// this is more to test against segfaults
 	instance_uwu.stutter_chance = 1;
-	char *input = malloc(9064 + 1);
+	char* input = malloc(9064 + 1);
 	input[9064] = '\0';
 
 	for (int i = 0; i < 9064; i++)
 		input[i] = get_rand_char();
 
-	char *output = uwu_uwuify_mutonly(&instance_uwu, input);
+	char* output = uwu_uwuify_mutonly(&instance_uwu, input);
 
 	// ensure output is null-terminated
 	for (int i = 0; output[i] != '\0'; i++)
@@ -125,7 +125,7 @@ int get_items_in_replacement_dictionary(void)
 	// uwuify some test (instantly free output)
 	free(uwu_uwuify(&instance_uwu, "A uwuify uwuifies, and this tests c, E, and b !"));
 
-	char **output = NULL;
+	char** output = NULL;
 	long len = uwu_replacement_get_items(&instance_uwu, &output);
 	if (len == -1 || output == NULL)
 		return 3;
@@ -165,7 +165,7 @@ int main(void)
 	printf("%s\n", uwu_INFO);
 	printf("%s\n", testc_INFO);
 
-	testc_tests *instance_test = testc_get();
+	testc_tests* instance_test = testc_get();
 	if (testc_init(instance_test))
 	{
 		puts("Failed to initalize testc");

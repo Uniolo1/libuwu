@@ -13,5 +13,5 @@ UseTab: ForIndentation
 SpacesBeforeTrailingComments: 1 # 1 comment before trailing comments
 
 # C/C++
-PointerAlignment: Right
+PointerAlignment: Left
 SortIncludes: true

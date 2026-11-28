@@ -25,23 +25,23 @@
 #define TESTC_H
 #include <stdlib.h>
 
-extern const char *testc_INFO;
+extern const char* testc_INFO;
 extern const unsigned testc_VERSION[3];
 
 struct testcs_test;
 typedef struct testc_tests testc_tests;
 
 // initalization
-testc_tests *testc_get(void);
-int testc_init(testc_tests *instance);
-void testc_free(testc_tests *instance);
+testc_tests* testc_get(void);
+int testc_init(testc_tests* instance);
+void testc_free(testc_tests* instance);
 
 // add tests
-int testc_add_test(testc_tests *instance, int (*function)(void),
-                   const char *restrict name); // BEWARE: if 'name' goes out scope, undefined
+int testc_add_test(testc_tests* instance, int (*function)(void),
+                   const char* restrict name); // BEWARE: if 'name' goes out scope, undefined
                                                // behavior will ensue!
 
-long run_tests(testc_tests *instance);
+long run_tests(testc_tests* instance);
 
 #ifdef TESTC_H_IMPLEMENTATION
 
@@ -51,7 +51,7 @@ long run_tests(testc_tests *instance);
 typedef struct testcs_test
 {
 	int (*function)(void);
-	const char *name;
+	const char* name;
 } testcs_test;
 
 struct testc_tests
@@ -61,15 +61,15 @@ struct testc_tests
 	size_t count;
 	size_t cap;
 
-	testcs_test *tests;
+	testcs_test* tests;
 };
 
-const char *testc_INFO = "testc v1.0.1 <https://github.com/uniolo1/testc>";
+const char* testc_INFO = "testc v1.0.1 <https://github.com/uniolo1/testc>";
 const unsigned testc_VERSION[3] = {1, 0, 1};
 
-testc_tests *testc_get(void)
+testc_tests* testc_get(void)
 {
-	testc_tests *ret = malloc(sizeof(testc_tests));
+	testc_tests* ret = malloc(sizeof(testc_tests));
 	if (ret == NULL)
 		return NULL;
 
@@ -81,7 +81,7 @@ testc_tests *testc_get(void)
 	return ret;
 }
 
-int testc_init(testc_tests *instance)
+int testc_init(testc_tests* instance)
 {
 	if (instance == NULL)
 		return 1;
@@ -102,13 +102,13 @@ int testc_init(testc_tests *instance)
 	return 0;
 }
 
-void testc_free(testc_tests *instance)
+void testc_free(testc_tests* instance)
 {
 	free(instance->tests);
 	free(instance);
 }
 
-int testc_add_test(testc_tests *instance, int (*function)(void), const char *name)
+int testc_add_test(testc_tests* instance, int (*function)(void), const char* name)
 {
 	if (name == NULL || function == NULL)
 		return 2;
@@ -117,7 +117,7 @@ int testc_add_test(testc_tests *instance, int (*function)(void), const char *nam
 	{
 		size_t new_cap = instance->cap * 2;
 
-		void *temp_ptr = realloc(instance->tests, new_cap * sizeof(*instance->tests));
+		void* temp_ptr = realloc(instance->tests, new_cap * sizeof(*instance->tests));
 
 		if (temp_ptr == NULL)
 			return 1;
@@ -133,7 +133,7 @@ int testc_add_test(testc_tests *instance, int (*function)(void), const char *nam
 	return 0;
 }
 
-long run_tests(testc_tests *instance)
+long run_tests(testc_tests* instance)
 {
 	if (instance->count == 0)
 	{

@@ -36,9 +36,9 @@ typedef enum uwu_Case
 	UWU_CASE_DO_NOTHING, // string is null or empty
 } uwu_Case;
 
-void uwu_make_lowercase(char **string)
+void uwu_make_lowercase(char** string)
 {
-	char *p;
+	char* p;
 
 	if (string == NULL || *string == NULL)
 		return;
@@ -47,15 +47,15 @@ void uwu_make_lowercase(char **string)
 		*p = (char)tolower((unsigned char)*p);
 }
 
-static inline void make_upperchar(char *ch)
+static inline void make_upperchar(char* ch)
 {
 	if (ch != NULL)
 		*ch = (char)toupper((unsigned char)*ch);
 }
 
-static inline void make_uppercase(char **string)
+static inline void make_uppercase(char** string)
 {
-	char *p;
+	char* p;
 
 	if (string == NULL || *string == NULL)
 		return;
@@ -66,7 +66,7 @@ static inline void make_uppercase(char **string)
 
 // AI used here for optimization and code review and whatnot
 // (because I was originally convinced this was mutating another string somehow)
-bool uwu_is_same_string_nocase(const char *a, const char *b)
+bool uwu_is_same_string_nocase(const char* a, const char* b)
 {
 	while (*a && *b)
 	{
@@ -91,7 +91,7 @@ static inline bool is_uppercase(char ch)
 	return ch >= 'A' && ch <= 'Z';
 }
 
-static inline uwu_Case determine_case(const char *input)
+static inline uwu_Case determine_case(const char* input)
 {
 	bool first_caps = false;
 	bool all_caps = true;
@@ -119,7 +119,7 @@ static inline uwu_Case determine_case(const char *input)
 	return UWU_CASE_NO_CAPS;
 }
 
-static bool has_non_ascii(const char *input)
+static bool has_non_ascii(const char* input)
 {
 	for (; *input != '\0'; ++input)
 	{
@@ -131,7 +131,7 @@ static bool has_non_ascii(const char *input)
 }
 
 // NOTE: mutates 'string'
-void uwu_transfer_case(const char *reference, char **string)
+void uwu_transfer_case(const char* reference, char** string)
 {
 	if (reference == NULL || string == NULL || *string == NULL)
 		return;

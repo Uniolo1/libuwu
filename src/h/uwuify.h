@@ -31,22 +31,22 @@
 
 struct uwu_internal_Node
 {
-	char *key;
-	char *value;
-	struct uwu_internal_Node *next;
+	char* key;
+	char* value;
+	struct uwu_internal_Node* next;
 };
 
 struct uwu_internal_Dictionary
 {
-	struct uwu_internal_Node **buckets; // Array of linked list pointers
+	struct uwu_internal_Node** buckets; // Array of linked list pointers
 	size_t capacity;                    // Total number of buckets
 	size_t size;                        // Current number of elements
 };
 
 struct uwu_instance_internal
 {
-	struct uwu_internal_Dictionary *replacement_dictionary;
-	uint64_t (*rng_function)(uint64_t *);
+	struct uwu_internal_Dictionary* replacement_dictionary;
+	uint64_t (*rng_function)(uint64_t*);
 	bool initalized;
 };
 #endif
